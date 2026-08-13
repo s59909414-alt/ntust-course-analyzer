@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "type": "ntust-gpa-collector-queue",
+  "semester": "1151",
+  "generated_at": "2026-08-12T00:00:00Z",
+  "course_count": 3,
+  "courses": [
+    {
+      "course_code": "ECG003301",
+      "course_name": "台灣電資產業論壇與工程倫理",
+      "instructors": ["吳堉文", "許恆壽"]
+    },
+    {
+      "course_code": "ADG026301",
+      "course_name": "景觀設計概論",
+      "instructors": ["陳修兀"]
+    },
+    {
+      "course_code": "ADG027301",
+      "course_name": "無礙環境改造概論",
+      "instructors": ["吳啟哲"]
+    }
+  ]
+}

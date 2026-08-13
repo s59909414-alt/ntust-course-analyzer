@@ -1,0 +1,64 @@
+.collector-import {
+  grid-column: 1 / -1;
+}
+
+.collector-import form {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.collector-import .admin-hint {
+  margin: 0;
+}
+
+.collector-import .admin-primary {
+  grid-column: 1 / -1;
+}
+
+.direct-sync-button {
+  background: #777d78;
+}
+
+.queue-generator {
+  border-top: 1px solid #e5e8e4;
+  margin-top: 22px;
+  padding-top: 20px;
+}
+
+.queue-generator label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 16px;
+}
+
+.queue-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.queue-stats span {
+  background: #f1f4f2;
+  border-radius: 8px;
+  padding: 9px;
+  color: #687169;
+  font-size: 10px;
+}
+
+.queue-stats b {
+  display: block;
+  color: #273b35;
+  font-size: 18px;
+}
+
+@media (max-width: 620px) {
+  .collector-import form {
+    grid-template-columns: 1fr;
+  }
+
+  .collector-import .admin-primary {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,20 @@
+:root { color: #132d3d; background: #f5f7f6; font: 14px/1.45 system-ui, "Noto Sans TC", sans-serif; }
+body { margin: 0; min-width: 390px; }
+main { padding: 18px; }
+h1 { font-size: 19px; margin: 0 0 4px; }
+.muted { color: #62727c; margin: 0 0 14px; }
+.card { background: white; border: 1px solid #dce4e5; border-radius: 12px; padding: 13px; margin: 10px 0; }
+.current { color: #0c6070; font-weight: 700; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stats div { background: #eaf1f0; border-radius: 8px; padding: 9px; }
+.stats small { display: block; color: #62727c; }
+.stats strong { font-size: 17px; }
+.terms { margin: 8px 0 0; max-height: 100px; overflow: auto; color: #41535e; }
+.actions { display: grid; gap: 8px; margin-top: 14px; }
+button { border: 0; border-radius: 8px; padding: 10px; cursor: pointer; font-weight: 700; }
+.primary { color: white; background: #0e6170; }
+.secondary { color: #183844; background: #dce9e8; }
+.danger { color: #8d2929; background: #f5dfdf; }
+button:disabled { opacity: .5; cursor: default; }
+#notice { min-height: 20px; color: #0e6170; }
+.auto-title { display:flex; justify-content:space-between; gap:10px; }.auto-title span { color:#697981; font-size:11px; }.progress { height:8px; overflow:hidden; border-radius:8px; background:#dfe8e7; margin:10px 0; }.progress i { display:block; height:100%; background:#0e6170; }.auto-stats { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; font-size:10px; }.auto-stats span { text-align:center; background:#eef3f2; border-radius:5px; padding:5px 2px; }.auto-stats b { display:block; font-size:14px; }.auto-current,.auto-message { margin:9px 0 0; }.auto-message { color:#765a34; font-size:12px; }.auto-actions { display:grid; grid-template-columns:2fr 1fr; gap:7px; margin-top:10px; }.auto-actions #retry { grid-column:1/-1; }.queue-import { display:grid; gap:8px; }.queue-import input[type=file],.queue-import select { width:100%; box-sizing:border-box; }.queue-import select { padding:7px; }.queue-import label { display:flex; justify-content:space-between; align-items:center; gap:8px; }.queue-import .check { justify-content:flex-start; }#queue-notice { color:#8d4b33; margin:0; font-size:11px; min-height:15px; }

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "NTUST GPA Collector",
+  "description": "被動保存管理者正常瀏覽 myNTUST 時頁面已取得的 GPA 資料。",
+  "version": "1.1.0",
+  "permissions": ["storage", "downloads", "tabs", "alarms"],
+  "host_permissions": ["https://myntust.com/*"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "NTUST GPA Collector",
+    "default_popup": "src/popup/popup.html"
+  },
+  "options_page": "src/options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://myntust.com/*"],
+      "js": ["src/main-world-interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://myntust.com/*"],
+      "js": ["src/bridge.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
