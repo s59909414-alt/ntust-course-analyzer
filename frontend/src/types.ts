@@ -31,6 +31,8 @@ export type Course = {
   student_count: number | null
   capacity: number | null
   is_emi: boolean
+  dcard_search_url: string
+  dcard_forum_name: string
   analysis: Analysis
   grade_distribution?: Record<string, number>
 }
@@ -39,7 +41,8 @@ export type PaginatedCourses = { items: Course[]; total: number; page: number; p
 export type Semester = { code: string; display_name: string; course_count: number; imported_at: string }
 export type GradeHistory = { semester: string; gpa: number; student_count: number | null; source: string; distribution: Record<string, number> }
 export type Comparison = { teacher_key: string; teachers: string; analysis: Analysis }
-export type Articles = { provider: string; forum_name: string; forum_slug: string | null; queries: string[]; search_urls: string[]; items: unknown[] }
+export type ArticleItem = { title: string; url: string; snippet: string | null; published_at: string | null; source: string; relevance_score: number }
+export type Articles = { provider: string; forum_name: string; forum_slug: string | null; queries: string[]; search_urls: string[]; items: ArticleItem[] }
 export type AdminSession = { authenticated: boolean; csrf_token: string; expires_at: number }
 export type SyncJob = { id: number; status: string; total: number; processed: number; requests: number; inserted: number; updated: number; skipped: number; no_content: number; failed: number; current_course: string | null; errors: string[]; last_error: string | null }
 export type AdminStatus = { current_semester: string | null; semesters: Semester[]; course_count: number; grade_records: number; last_sync_at: string | null; latest_job: SyncJob | null; myntust_configured: boolean }

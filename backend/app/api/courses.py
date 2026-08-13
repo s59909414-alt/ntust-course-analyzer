@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from backend.app.db.models import CourseIdentity, CourseOffering, GradeRecord, Instructor, Semester
 from backend.app.db.session import get_db
-from backend.app.services.article_service import article_response
+from backend.app.services.article_service import article_response, build_dcard_search_url, get_dcard_forum
 from backend.app.services.course_matcher import match_grade_records
 from backend.app.services.grade_analyzer import aggregate_distribution, analyze_grades
 
@@ -37,6 +37,7 @@ def _match(offering: CourseOffering, grade_records: list[GradeRecord]):
 def _offering_payload(offering: CourseOffering, grade_records: list[GradeRecord]) -> dict:
     match = _match(offering, grade_records)
     analysis = analyze_grades(match.records, match.confidence, match.level).to_dict()
+    dcard_forum = get_dcard_forum(offering.source_school)
     return {
         "id": offering.id,
         "semester": offering.semester.display_name,
@@ -55,6 +56,8 @@ def _offering_payload(offering: CourseOffering, grade_records: list[GradeRecord]
         "student_count": offering.student_count,
         "capacity": offering.capacity,
         "is_emi": "EMI" in (offering.notes or "").upper(),
+        "dcard_search_url": build_dcard_search_url(offering.course_name, offering.source_school),
+        "dcard_forum_name": dcard_forum["name"] if dcard_forum else "Dcard 全站",
         "analysis": analysis,
     }
 
