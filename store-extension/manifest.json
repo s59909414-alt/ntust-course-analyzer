@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "台科選課助手 NTUST Course Helper",
+  "version": "1.1.0",
+  "description": "在台科大課程查詢頁滑過課名，即可查看雲端同步的歷年 GPA 統計及搜尋 Dcard 討論。支援自訂資料，非官方工具。",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "管理課程資料",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "options_page": "index.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://querycourse.ntust.edu.tw/*"
+      ],
+      "js": [
+        "hover.js"
+      ],
+      "css": [
+        "hover.css"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "https://ntust-course-helper-gpa.s59909414.workers.dev/*"
+  ]
+}
